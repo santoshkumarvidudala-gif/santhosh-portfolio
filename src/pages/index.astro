@@ -2,6 +2,9 @@
 // src/pages/index.astro
 import '../styles/global.css';
 import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import { posts } from '../lib/posts';
+const latestPosts = posts.slice(0, 3);
 
 const pageTitle = "Vidudala Santhosh Kumar | Portfolio & Game Hub";
 const snapStoreLink = "https://play.google.com/store/apps/details?id=com.snap2contacts";
@@ -14,6 +17,8 @@ const emailContact = "mailto:preregisterdragonking@gmail.com";
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<title>{pageTitle}</title>
+		<meta name="description" content="Portfolio of Vidudala Santhosh Kumar — banking team lead, Android developer (Snap2Contacts), and Unity game developer (Dragon King). Articles on Android, Unity, and fintech." />
+		<link rel="canonical" href="https://santhosh-financial-dev.vercel.app/" />
 		
 		<!-- Security Headers Meta -->
 		<meta http-equiv="X-Content-Type-Options" content="nosniff" />
@@ -137,20 +142,16 @@ const emailContact = "mailto:preregisterdragonking@gmail.com";
 					</div>
 				</div>
 
-				<!-- Partner Content / Ad Banner -->
-				<div class="group relative overflow-hidden rounded-[2.5rem] bg-slate-900/80 border border-slate-800 p-8 flex flex-col items-center justify-center min-h-[300px] transition-all hover:border-indigo-500/30">
-					<div class="absolute top-4 left-6 flex items-center gap-2">
-						<span class="text-[8px] font-mono text-slate-500 uppercase tracking-[0.2em] font-bold">Partner Content</span>
+				<!-- About Card (replaces the old ad slot) -->
+				<div class="rounded-[2.5rem] bg-slate-900/80 border border-slate-800 p-8 flex flex-col justify-between gap-6 hover:border-amber-500/30 transition-all">
+					<div class="space-y-4">
+						<span class="text-[10px] font-mono text-amber-400 uppercase tracking-[0.2em] font-bold">About</span>
+						<h2 class="text-2xl font-bold text-white tracking-tight">Banking by day, building by night</h2>
+						<p class="text-slate-400 leading-relaxed">
+							I lead a team in the banking sector and build Android apps and Unity games independently. This site collects my projects and what I learn along the way.
+						</p>
 					</div>
-					<div class="w-full h-full flex items-center justify-center">
-						<ins class="adsbygoogle"
-							 style="display:block"
-							 data-ad-client="ca-pub-7816244517423569"
-							 data-ad-slot="default"
-							 data-ad-format="auto"
-							 data-full-width-responsive="true"></ins>
-						<script> (adsbygoogle = window.adsbygoogle || []).push({}); </script>
-					</div>
+					<a href="/about" class="text-amber-400 font-mono text-sm font-bold hover:text-amber-300">More about me →</a>
 				</div>
 
 				<!-- FinServe Pro -->
@@ -211,11 +212,23 @@ const emailContact = "mailto:preregisterdragonking@gmail.com";
 				</div>
 			</section>
 
-			<!-- Footer -->
-			<footer class="mt-24 pt-12 border-t border-slate-900 flex flex-col md:flex-row justify-between items-center gap-6 text-slate-600 text-[10px] font-bold uppercase tracking-widest">
-				<p>&copy; 2026 Vidudala Santhosh Kumar. All rights reserved.</p>
-				<p>Manager | Developer | Thinker</p>
-			</footer>
+			{latestPosts.length > 0 && (
+				<section class="mt-16">
+					<div class="flex items-end justify-between mb-6">
+						<h2 class="text-3xl md:text-4xl font-black text-white tracking-tight">Latest articles</h2>
+						<a href="/blog" class="text-amber-400 font-mono text-sm font-bold hover:text-amber-300">All articles →</a>
+					</div>
+					<div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+						{latestPosts.map((p) => (
+							<a href={p.url} class="block rounded-3xl border border-slate-800 bg-slate-900/60 p-6 hover:border-amber-500/50 transition-colors">
+								<h3 class="text-xl font-bold text-white">{p.frontmatter.title}</h3>
+								<p class="mt-2 text-slate-400 text-sm leading-relaxed">{p.frontmatter.description}</p>
+							</a>
+						))}
+					</div>
+				</section>
+			)}
 		</main>
+		<Footer />
 	</body>
 </html>

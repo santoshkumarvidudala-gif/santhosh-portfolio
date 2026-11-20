@@ -1,6 +1,9 @@
 ---
 // src/components/Navbar.astro
+import { hasPosts } from '../lib/posts';
 const currentPath = Astro.url.pathname;
+const navClass = (href: string) =>
+  `px-4 py-2 rounded-xl transition-all ${currentPath.replace(/\/$/, '') === href ? 'bg-slate-800 text-white border border-slate-700' : 'text-slate-400 hover:text-white hover:bg-slate-900'}`;
 ---
 
 <header class="sticky top-0 z-50 backdrop-blur-xl bg-slate-950/80 border-b border-slate-800/80">
@@ -40,6 +43,9 @@ const currentPath = Astro.url.pathname;
         <span class="px-1.5 py-0.5 text-[9px] bg-red-600/30 border border-red-500/40 rounded text-red-300 font-mono">GAME HUB</span>
       </a>
 
+      <a href="/about" class={navClass('/about')}>About</a>
+      {hasPosts && <a href="/blog" class={navClass('/blog')}>Blog</a>}
+
       <a 
         href="https://play.google.com/store/apps/details?id=com.snap2contacts" 
         target="_blank" 
@@ -53,14 +59,25 @@ const currentPath = Astro.url.pathname;
     <!-- Official Contact CTA Button -->
     <div class="flex items-center gap-3">
       <a 
-        href="/dragon-king#official-contact" 
+        href="/contact" 
         class="relative inline-flex items-center justify-center px-5 py-2.5 font-mono text-xs uppercase font-bold tracking-wider text-slate-950 bg-gradient-to-r from-amber-400 via-amber-500 to-orange-500 rounded-xl overflow-hidden shadow-lg shadow-amber-500/20 hover:shadow-amber-500/40 hover:scale-105 active:scale-95 transition-all duration-300 group"
       >
         <span class="relative z-10 flex items-center gap-1.5">
-          ✉️ Official Contact
+          ✉️ Contact
         </span>
         <div class="absolute inset-0 bg-white/30 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
       </a>
     </div>
   </div>
+
+  <!-- Mobile navigation (desktop links above are hidden below md) -->
+  <nav class="md:hidden border-t border-slate-800/80 overflow-x-auto">
+    <div class="flex gap-1 px-3 py-2 font-mono text-[11px] uppercase tracking-wider font-semibold whitespace-nowrap">
+      <a href="/" class={navClass('')}>Home</a>
+      <a href="/dragon-king" class={navClass('/dragon-king')}>Dragon King</a>
+      <a href="/about" class={navClass('/about')}>About</a>
+      {hasPosts && <a href="/blog" class={navClass('/blog')}>Blog</a>}
+      <a href="/contact" class={navClass('/contact')}>Contact</a>
+    </div>
+  </nav>
 </header>

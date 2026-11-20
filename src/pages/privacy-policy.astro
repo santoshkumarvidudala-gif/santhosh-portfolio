@@ -1,0 +1,78 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+const email = 'preregisterdragonking@gmail.com';
+const updated = 'November 20, 2026';
+---
+
+<SiteLayout
+  title="Privacy Policy"
+  description="Privacy policy for santhosh-financial-dev.vercel.app, including how Google AdSense uses cookies."
+>
+  <article class="prose">
+    <h1>Privacy Policy</h1>
+    <p><em>Last updated: {updated}</em></p>
+
+    <p>
+      This privacy policy explains how this website (<strong>santhosh-financial-dev.vercel.app</strong>, "the site"),
+      run by Vidudala Santhosh Kumar, collects and uses information when you visit. Separate privacy policies apply to
+      my apps; for example, see the <a href="/privacy.html">FinServe Pro privacy policy</a>.
+    </p>
+
+    <h2>Information I collect</h2>
+    <ul>
+      <li><strong>Information you send me.</strong> If you email me, I receive your email address and whatever you include in the message. I use it only to reply.</li>
+      <li>
+        <strong>Dragon King pre-registration.</strong> The pre-registration form saves your entries in your own browser's local
+        storage and opens your email app with a pre-filled message. Nothing is sent to me unless you choose to send that email.
+      </li>
+      <li><strong>Technical data.</strong> The hosting provider (Vercel) may log standard technical information such as IP address, browser type, and pages requested, to operate and secure the site.</li>
+    </ul>
+
+    <h2>Advertising and cookies</h2>
+    <p>This site uses Google AdSense to show advertisements.</p>
+    <ul>
+      <li>Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this site or other websites.</li>
+      <li>Google's use of advertising cookies enables it and its partners to serve ads to you based on your visits to this site and/or other sites on the internet.</li>
+      <li>
+        You can opt out of personalised advertising by visiting <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">Google Ads Settings</a>.
+        You can also opt out of some third-party vendors' use of cookies for personalised advertising at
+        <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer">www.aboutads.info</a>.
+      </li>
+      <li>
+        Learn more about how Google uses data at
+        <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google uses information from sites or apps that use its services</a>.
+      </li>
+    </ul>
+    <p>
+      Visitors from the European Economic Area, the UK, and Switzerland will be shown a consent message before
+      personalised ads are served, as required by Google's EU user consent policy.
+    </p>
+    <p>You can block or delete cookies in your browser settings. Some parts of the site may not work as intended without them.</p>
+
+    <h2>How I use information</h2>
+    <ul>
+      <li>To reply to your messages and support requests.</li>
+      <li>To keep the site running, secure, and free of abuse.</li>
+      <li>To show advertising that helps pay for the site.</li>
+    </ul>
+    <p>I don't sell your personal information.</p>
+
+    <h2>Children</h2>
+    <p>This site is not directed at children under 13, and I don't knowingly collect personal information from them.</p>
+
+    <h2>Links to other sites</h2>
+    <p>The site links to other websites, such as Google Play. Those sites have their own privacy policies, which I don't control.</p>
+
+    <h2>Your choices and rights</h2>
+    <p>
+      You can ask me what personal information I hold about you, or ask me to delete it, by emailing
+      <a href={`mailto:${email}`}>{email}</a>.
+    </p>
+
+    <h2>Changes to this policy</h2>
+    <p>If I change this policy, I'll update the date at the top of this page.</p>
+
+    <h2>Contact</h2>
+    <p>Questions about this policy: <a href={`mailto:${email}`}>{email}</a>.</p>
+  </article>
+</SiteLayout>

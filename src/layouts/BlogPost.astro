@@ -1,0 +1,21 @@
+---
+// src/layouts/BlogPost.astro — used by every Markdown file in src/pages/blog/
+import SiteLayout from './SiteLayout.astro';
+import type { PostFrontmatter } from '../lib/posts';
+
+const { frontmatter } = Astro.props as { frontmatter: PostFrontmatter };
+const fmt = (d: string) =>
+  new Date(d).toLocaleDateString('en-IN', { year: 'numeric', month: 'long', day: 'numeric' });
+---
+
+<SiteLayout title={frontmatter.title} description={frontmatter.description}>
+  <a href="/blog" class="text-sm font-mono text-slate-500 hover:text-amber-400">← All articles</a>
+  <article class="prose mt-6">
+    <h1>{frontmatter.title}</h1>
+    <p class="text-sm text-slate-500 font-mono">
+      By Vidudala Santhosh Kumar · {fmt(frontmatter.pubDate)}
+      {frontmatter.updatedDate && <> · Updated {fmt(frontmatter.updatedDate)}</>}
+    </p>
+    <slot />
+  </article>
+</SiteLayout>

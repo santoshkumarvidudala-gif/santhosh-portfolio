@@ -1,0 +1,33 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+const email = 'preregisterdragonking@gmail.com';
+---
+
+<SiteLayout
+  title="Contact"
+  description="How to contact Vidudala Santhosh Kumar about apps, games, collaboration, or this website."
+>
+  <article class="prose">
+    <h1>Contact</h1>
+    <p class="lead">I read every message. Here's the best way to reach me.</p>
+
+    <h2>Email</h2>
+    <p>
+      Write to <a href={`mailto:${email}`}>{email}</a>. I usually reply within a few working days.
+    </p>
+
+    <h2>What to contact me about</h2>
+    <ul>
+      <li><strong>App support:</strong> questions, bug reports, or feature ideas for Snap2Contacts. Please mention your phone model and Android version.</li>
+      <li><strong>Dragon King:</strong> pre-registration questions, press, or partnership enquiries.</li>
+      <li><strong>Collaboration:</strong> Android, Unity, or web projects you'd like to work on together.</li>
+      <li><strong>This website:</strong> corrections to an article, or privacy questions about this site.</li>
+    </ul>
+
+    <h2>Privacy</h2>
+    <p>
+      I only use the details you send to reply to you. See the <a href="/privacy-policy">privacy policy</a> for how this
+      site handles data, including advertising cookies.
+    </p>
+  </article>
+</SiteLayout>

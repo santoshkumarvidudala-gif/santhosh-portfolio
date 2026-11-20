@@ -2,6 +2,7 @@ import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 /** @type {import('tailwindcss').Config} */
 export default defineConfig({
+  site: 'https://santhosh-financial-dev.vercel.app',
   content: [
       './src/**/*.{astro,html,js,jsx,md,mdx,svelte,ts,tsx,vue}',
 	],

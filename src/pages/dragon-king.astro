@@ -2,6 +2,7 @@
 // src/pages/dragon-king.astro
 import '../styles/global.css';
 import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
 import TrailerPlayer from '../components/TrailerPlayer.astro';
 import KingdomStatements from '../components/KingdomStatements.astro';
 
@@ -422,12 +423,7 @@ const metaDescription = "Enter the world of Dragon King, an upcoming high-fantas
     </main>
 
     <!-- Footer -->
-    <footer class="py-12 border-t border-slate-900 bg-slate-950 text-center space-y-4">
-      <div class="max-w-7xl mx-auto px-5 flex flex-col md:flex-row justify-between items-center gap-4 text-xs font-mono text-slate-500 uppercase">
-        <p>&copy; 2026 Vidudala Santhosh Kumar. All rights reserved.</p>
-        <p>Dragon King Project • Action RPG Game Hub</p>
-      </div>
-    </footer>
+    <Footer />
 
     <!-- Interactive Champion Selector Script -->
     <script>
