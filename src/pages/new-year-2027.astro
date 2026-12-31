@@ -7,7 +7,7 @@ const cards = [
   {
     id: 'fireworks',
     emoji: '🎆',
-    title: 'Happy New Year 2027',
+    title: 'Happy New Year',
     message: 'May the new year light up your days like fireworks in the midnight sky — bright, bold, and full of wonder.',
     from: '#1e1b4b', to: '#7c3aed', accent: '#fbbf24',
   },
@@ -28,7 +28,7 @@ const cards = [
   {
     id: 'success',
     emoji: '🚀',
-    title: 'Dream Big in 2027',
+    title: 'Dream Big',
     message: 'New goals, new launches, new wins. May every idea you start this year find its way to success.',
     from: '#0c4a6e', to: '#0ea5e9', accent: '#fde68a',
   },
@@ -42,7 +42,7 @@ const cards = [
   {
     id: 'gamer',
     emoji: '🐉',
-    title: 'Level Up in 2027',
+    title: 'Level Up',
     message: 'New year, new quest. May you defeat every boss, collect every reward, and unlock your next level.',
     from: '#450a0a', to: '#dc2626', accent: '#fcd34d',
   },
@@ -68,12 +68,12 @@ const cards = [
 
   <!-- Sender name -->
   <div class="max-w-md mx-auto mb-12">
-    <label for="sender" class="block text-xs font-mono uppercase tracking-widest text-slate-500 mb-2 text-center">Your name (shown on the cards)</label>
+    <label for="sender" class="block text-xs font-mono uppercase tracking-widest text-slate-500 mb-2 text-center">Your name (optional — added as a signature)</label>
     <input
       id="sender"
       type="text"
       maxlength="40"
-      placeholder="e.g. Santhosh & Family"
+      placeholder="e.g. Ravi & Family (optional)"
       class="w-full rounded-2xl bg-slate-900 border border-slate-700 px-5 py-3 text-center text-white placeholder-slate-600 focus:outline-none focus:border-amber-500"
     />
   </div>
@@ -83,17 +83,21 @@ const cards = [
     {cards.map((c) => (
       <article class="flex flex-col gap-3" data-card={c.id}>
         <div
-          class="ny-card relative aspect-[4/5] rounded-[2rem] p-7 flex flex-col justify-between overflow-hidden shadow-2xl"
-          style={`background: linear-gradient(145deg, ${c.from}, ${c.to}); color: ${c.accent};`}
+          class="ny-card relative aspect-[4/5] rounded-[1.75rem] overflow-hidden shadow-2xl"
+          style={`background: radial-gradient(120% 80% at 50% 0%, rgba(255,255,255,0.14), transparent 60%), linear-gradient(160deg, ${c.from}, ${c.to}); --accent: ${c.accent};`}
         >
           <span class="ny-sparkle" aria-hidden="true"></span>
-          <div class="relative">
-            <p class="text-5xl" aria-hidden="true">{c.emoji}</p>
-            <p class="mt-4 font-mono text-xs uppercase tracking-[0.25em] opacity-80">2027</p>
-            <h2 class="mt-1 text-3xl font-black leading-tight text-white">{c.title}</h2>
+          <div class="ny-frame">
+            <p class="ny-label">Season's Greetings</p>
+            <div class="ny-center">
+              <p class="ny-year">2027</p>
+              <h2 class="ny-title">{c.title}</h2>
+              <p class="ny-divider" aria-hidden="true"><span></span>◆<span></span></p>
+              <p class="ny-message">{c.message}</p>
+              <p class="ny-sign" hidden>With warm wishes,<span class="sender-name"></span></p>
+            </div>
+            <p class="ny-url">santhosh-financial-dev.vercel.app</p>
           </div>
-          <p class="relative text-base leading-relaxed text-white/90">{c.message}</p>
-          <p class="relative font-semibold text-sm">— <span class="sender-name">Santhosh Kumar</span></p>
         </div>
         <div class="grid grid-cols-3 gap-2 text-xs font-bold">
           <button type="button" class="ny-copy rounded-xl border border-slate-700 bg-slate-900 py-2.5 hover:border-amber-500 hover:text-amber-400 transition-colors"
@@ -126,32 +130,51 @@ const cards = [
 </SiteLayout>
 
 <style>
+  .ny-card { container-type: inline-size; transition: transform 0.4s ease; }
+  .ny-card:hover { transform: translateY(-4px); }
   .ny-sparkle {
     position: absolute; inset: 0; pointer-events: none;
     background-image:
-      radial-gradient(circle at 80% 15%, rgba(255,255,255,0.35) 0 2px, transparent 3px),
-      radial-gradient(circle at 65% 30%, rgba(255,255,255,0.25) 0 1.5px, transparent 2.5px),
-      radial-gradient(circle at 90% 40%, rgba(255,255,255,0.3) 0 1px, transparent 2px),
-      radial-gradient(circle at 75% 8%, rgba(255,255,255,0.2) 0 1px, transparent 2px),
-      radial-gradient(circle at 100% 0%, rgba(255,255,255,0.18), transparent 45%);
+      radial-gradient(circle at 18% 14%, rgba(255,255,255,0.45) 0 1.5px, transparent 2.5px),
+      radial-gradient(circle at 84% 10%, rgba(255,255,255,0.4) 0 1.5px, transparent 2.5px),
+      radial-gradient(circle at 76% 24%, rgba(255,255,255,0.3) 0 1px, transparent 2px),
+      radial-gradient(circle at 10% 70%, rgba(255,255,255,0.25) 0 1px, transparent 2px),
+      radial-gradient(circle at 92% 78%, rgba(255,255,255,0.3) 0 1px, transparent 2px);
   }
-  .ny-card { transition: transform 0.4s ease; }
-  .ny-card:hover { transform: translateY(-4px) rotate(-0.5deg); }
+  .ny-frame {
+    position: absolute; inset: 4.4cqw; border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+    border-radius: 3.4cqw; display: flex; flex-direction: column; align-items: center; text-align: center;
+    padding: 5.5cqw 6cqw 4cqw;
+  }
+  .ny-label { color: var(--accent); font-size: max(2.6cqw, 10px); font-weight: 600; letter-spacing: 0.35em; text-transform: uppercase; }
+  .ny-center { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; width: 100%; }
+  .ny-year {
+    font-family: Georgia, "Times New Roman", serif; font-size: 20cqw; line-height: 1; font-weight: 700;
+    color: var(--accent); letter-spacing: 0.02em;
+  }
+  .ny-title { font-family: Georgia, "Times New Roman", serif; font-size: 6.6cqw; line-height: 1.15; font-weight: 700; color: #fff; margin-top: 1.5cqw; }
+  .ny-divider { display: flex; align-items: center; gap: 2.2cqw; color: var(--accent); font-size: 2.4cqw; margin: 4.2cqw 0; }
+  .ny-divider span { display: block; width: 11cqw; height: 1px; background: color-mix(in srgb, var(--accent) 70%, transparent); }
+  .ny-message { color: rgba(255,255,255,0.92); font-size: 3.9cqw; line-height: 1.5; max-width: 74cqw; }
+  .ny-sign { margin-top: 5cqw; color: rgba(255,255,255,0.75); font-size: 2.8cqw; font-style: italic; display: flex; flex-direction: column; gap: 0.6cqw; }
+  .ny-sign[hidden] { display: none; }
+  .ny-sign .sender-name { color: var(--accent); font-style: normal; font-weight: 700; font-size: 3.9cqw; }
+  .ny-url { color: rgba(255,255,255,0.65); font-size: max(2.3cqw, 10px); letter-spacing: 0.06em; }
 </style>
 
 <script is:inline>
   (function () {
-    const DEFAULT_NAME = 'Santhosh Kumar';
-    const PAGE_URL = 'https://santhosh-financial-dev.vercel.app/new-year-2027';
+        const PAGE_URL = 'https://santhosh-financial-dev.vercel.app/new-year-2027';
     const input = document.getElementById('sender');
     const toast = document.getElementById('ny-toast');
 
     // Remember the visitor's name on this device only
     try { const saved = localStorage.getItem('ny2027-name'); if (saved) input.value = saved; } catch (e) {}
 
-    const senderName = () => input.value.trim() || DEFAULT_NAME;
+    const senderName = () => input.value.trim();
     const updateNames = () => {
       document.querySelectorAll('.sender-name').forEach((el) => { el.textContent = senderName(); });
+      document.querySelectorAll('.ny-sign').forEach((el) => { el.hidden = !senderName(); });
       try { localStorage.setItem('ny2027-name', input.value.trim()); } catch (e) {}
     };
     input.addEventListener('input', updateNames);
@@ -166,7 +189,9 @@ const cards = [
     };
 
     const wishText = (btn) =>
-      `🎉 ${btn.dataset.title}!\n\n${btn.dataset.message}\n\n— ${senderName()}\n\nMake your own card: ${PAGE_URL}`;
+      `✨ Happy New Year 2027 ✨\n\n${btn.dataset.title}\n${btn.dataset.message}` +
+      (senderName() ? `\n\nWith warm wishes,\n${senderName()}` : '') +
+      `\n\nMake your own card: ${PAGE_URL}`;
 
     document.querySelectorAll('.ny-copy').forEach((btn) => {
       btn.addEventListener('click', async () => {
@@ -199,40 +224,89 @@ const cards = [
 
     document.querySelectorAll('.ny-download').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const d = btn.dataset; const W = 1080, H = 1350, P = 96;
+        const d = btn.dataset; const W = 1080, H = 1350; const u = W / 100; // 1u = 1% of width (matches cqw on the page)
         const c = document.createElement('canvas'); c.width = W; c.height = H;
         const ctx = c.getContext('2d');
-        const g = ctx.createLinearGradient(0, 0, W, H); g.addColorStop(0, d.from); g.addColorStop(1, d.to);
+
+        // background: gradient + soft top glow
+        const g = ctx.createLinearGradient(0, 0, W * 0.6, H); g.addColorStop(0, d.from); g.addColorStop(1, d.to);
         ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+        const glow = ctx.createRadialGradient(W / 2, 0, 0, W / 2, 0, H * 0.75);
+        glow.addColorStop(0, 'rgba(255,255,255,0.14)'); glow.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
 
         // sparkles
-        ctx.fillStyle = 'rgba(255,255,255,0.35)';
-        [[0.8, 0.12, 6], [0.66, 0.26, 4], [0.9, 0.36, 3], [0.74, 0.06, 3], [0.55, 0.14, 2], [0.86, 0.22, 2]].forEach(([x, y, r]) => {
+        ctx.fillStyle = 'rgba(255,255,255,0.4)';
+        [[0.18, 0.14, 3], [0.84, 0.10, 3], [0.76, 0.24, 2], [0.10, 0.70, 2], [0.92, 0.78, 2], [0.30, 0.88, 1.5]].forEach(([x, y, r]) => {
           ctx.beginPath(); ctx.arc(x * W, y * H, r, 0, Math.PI * 2); ctx.fill();
         });
 
-        const font = (w, s) => `${w} ${s}px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`;
-        ctx.textBaseline = 'top';
-        ctx.font = `150px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;
-        ctx.fillText(d.emoji, P, P);
+        // inner frame
+        const inset = 4.4 * u, rad = 3.4 * u;
+        ctx.strokeStyle = d.accent; ctx.globalAlpha = 0.45; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.roundRect(inset, inset, W - inset * 2, H - inset * 2, rad); ctx.stroke();
+        ctx.globalAlpha = 1;
 
-        ctx.fillStyle = d.accent; ctx.font = font(700, 34);
-        ctx.fillText('2 0 2 7', P, P + 210);
+        const serif = (w, px) => `${w} ${px}px Georgia, "Times New Roman", serif`;
+        const sans = (w, px, style = '') => `${style} ${w} ${px}px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`;
+        ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+        const cx = W / 2;
 
-        ctx.fillStyle = '#ffffff'; ctx.font = font(900, 88);
-        let y = P + 265;
-        wrap(ctx, d.title, W - P * 2).forEach((l) => { ctx.fillText(l, P, y); y += 98; });
+        const spaced = (text, x, y, spacing) => {
+          const chars = [...text]; const widths = chars.map((ch) => ctx.measureText(ch).width);
+          const total = widths.reduce((a, b) => a + b, 0) + spacing * (chars.length - 1);
+          let px = x - total / 2; ctx.textAlign = 'left';
+          chars.forEach((ch, i) => { ctx.fillText(ch, px, y); px += widths[i] + spacing; });
+          ctx.textAlign = 'center';
+        };
 
-        ctx.font = font(500, 46); ctx.fillStyle = 'rgba(255,255,255,0.92)';
-        const msgLines = wrap(ctx, d.message, W - P * 2);
-        let my = H - P - 90 - msgLines.length * 64;
-        msgLines.forEach((l) => { ctx.fillText(l, P, my); my += 64; });
+        // top label
+        ctx.fillStyle = d.accent; ctx.font = sans(600, 2.6 * u);
+        spaced("SEASON'S GREETINGS", cx, inset + 8.5 * u, 2.6 * u * 0.35);
 
-        ctx.fillStyle = d.accent; ctx.font = font(700, 44);
-        ctx.fillText('— ' + senderName(), P, H - P - 50);
+        // measure the centred block
+        ctx.font = sans(400, 3.9 * u);
+        const msgLines = wrap(ctx, d.message, 74 * u);
+        const name = senderName();
+        const yearH = 20 * u, titleH = 6.6 * u * 1.15, divH = 2.4 * u, msgLH = 3.9 * u * 1.5;
+        const blockH = yearH + 1.5 * u + titleH + 4.2 * u * 2 + divH + msgLines.length * msgLH + (name ? 5 * u + 2.8 * u + 0.6 * u + 3.9 * u * 1.2 : 0);
+        const top = inset + 12 * u, bottom = H - inset - 8 * u;
+        let y = top + (bottom - top - blockH) / 2;
 
-        ctx.fillStyle = 'rgba(255,255,255,0.5)'; ctx.font = font(500, 24);
-        ctx.fillText('santhosh-financial-dev.vercel.app', P, H - 56);
+        // 2027
+        ctx.fillStyle = d.accent; ctx.font = serif(700, 20 * u);
+        y += yearH * 0.82; ctx.fillText('2027', cx, y); y += yearH * 0.18;
+
+        // title
+        ctx.fillStyle = '#ffffff'; ctx.font = serif(700, 6.6 * u);
+        y += 1.5 * u + 6.6 * u * 0.9; ctx.fillText(d.title, cx, y); y += 6.6 * u * 0.25;
+
+        // divider ◆
+        y += 4.2 * u + divH / 2;
+        ctx.strokeStyle = d.accent; ctx.globalAlpha = 0.7; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(cx - 2.2 * u - 11 * u, y); ctx.lineTo(cx - 2.2 * u, y);
+        ctx.moveTo(cx + 2.2 * u, y); ctx.lineTo(cx + 2.2 * u + 11 * u, y); ctx.stroke();
+        ctx.globalAlpha = 1; ctx.fillStyle = d.accent;
+        const s = 0.9 * u; ctx.beginPath(); ctx.moveTo(cx, y - s); ctx.lineTo(cx + s, y); ctx.lineTo(cx, y + s); ctx.lineTo(cx - s, y); ctx.closePath(); ctx.fill();
+        y += divH / 2 + 4.2 * u;
+
+        // message
+        ctx.fillStyle = 'rgba(255,255,255,0.92)'; ctx.font = sans(400, 3.9 * u);
+        msgLines.forEach((l) => { y += msgLH; ctx.fillText(l, cx, y - msgLH * 0.3); });
+
+        // optional sign-off
+        if (name) {
+          y += 5 * u + 2.8 * u;
+          ctx.fillStyle = 'rgba(255,255,255,0.75)'; ctx.font = sans(400, 2.8 * u, 'italic');
+          ctx.fillText('With warm wishes,', cx, y);
+          y += 0.6 * u + 3.9 * u * 1.1;
+          ctx.fillStyle = d.accent; ctx.font = sans(700, 3.9 * u);
+          ctx.fillText(name, cx, y);
+        }
+
+        // web address
+        ctx.fillStyle = 'rgba(255,255,255,0.6)'; ctx.font = sans(500, 2.3 * u);
+        spaced('santhosh-financial-dev.vercel.app', cx, H - inset - 4 * u, 2.3 * u * 0.06);
 
         const a = document.createElement('a');
         a.download = `new-year-2027-${d.id}.png`;
