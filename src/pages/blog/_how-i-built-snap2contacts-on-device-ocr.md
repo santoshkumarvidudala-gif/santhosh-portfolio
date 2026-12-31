@@ -26,8 +26,7 @@ data. I didn't want that data to leave the phone.
 
 Google's **ML Kit Text Recognition** runs entirely on the device. The model ships with the app (or is
 downloaded once through Google Play services), recognition works offline, and the image never goes to a
-server. For a contacts app, that was the deciding factor. Working in banking has made me careful about
-personal data, and "nothing leaves your phone" is a promise that is easy to explain to users.
+server. For a contacts app, that was the deciding factor. I care a lot about personal data, and "nothing leaves your phone" is a promise that is easy to explain to users.
 
 ## The basic pipeline
 
