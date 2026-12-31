@@ -1,0 +1,475 @@
+---
+// src/pages/sankranti-pongal-2027.astro — shareable Sankranti & Pongal 2027 greeting cards
+import SiteLayout from '../layouts/SiteLayout.astro';
+
+// Each card: colours are used both for the on-page card (CSS) and the downloadable image (canvas)
+const cards = [
+  {
+    id: 'harvest',
+    title: 'Happy Sankranti',
+    message: 'May the Sun’s new journey bring warmth to your home, a rich harvest to your life, and sweetness to every relationship.',
+    from: '#7c2d12', to: '#f59e0b', accent: '#fef3c7',
+  },
+  {
+    id: 'kites',
+    title: 'Let Your Dreams Fly',
+    message: 'Like colourful kites in the January sky, may your hopes rise high and your spirit soar this Makar Sankranti.',
+    from: '#0c4a6e', to: '#0ea5e9', accent: '#fde68a',
+  },
+  {
+    id: 'pongal',
+    title: 'Happy Pongal',
+    message: 'As the Pongal pot overflows, may your life overflow with health, happiness, and prosperity. Pongalo Pongal!',
+    from: '#14532d', to: '#65a30d', accent: '#fef9c3',
+  },
+  {
+    id: 'bhogi',
+    title: 'Happy Bhogi',
+    message: 'May the Bhogi fire burn away every worry of the past and light up a bright, fresh beginning for you.',
+    from: '#450a0a', to: '#ea580c', accent: '#fed7aa',
+  },
+  {
+    id: 'muggulu',
+    title: 'Colours of Sankranti',
+    message: 'May your doorstep be bright with muggulu, your home full of family, and your days full of joy this festive season.',
+    from: '#701a75', to: '#db2777', accent: '#fde68a',
+  },
+  {
+    id: 'kanuma',
+    title: 'Happy Kanuma',
+    message: 'Wishing you a joyful Kanuma with good food, family time, and gratitude for everything the harvest brings.',
+    from: '#422006', to: '#ca8a04', accent: '#fffbeb',
+  },
+];
+
+// Text wishes, grouped so people (and search engines) can find the right tone quickly
+const wishGroups = [
+  {
+    id: 'family', label: 'Family', title: 'Makar Sankranti 2027 wishes for family', wishes: [
+      'Happy Makar Sankranti to my wonderful family! May this harvest festival fill our home with warmth, sweets, and laughter.',
+      'May the blessings of the Sun God bring good health and prosperity to our family this Sankranti and always.',
+      'Wishing my parents a very happy Sankranti. Your love is the real harvest of my life.',
+      'Bhogi fire, colourful muggulu, kites in the sky, and family all around — wishing you the happiest Sankranti!',
+      'May this Sankranti bring our whole family together with joy, good food, and beautiful memories.',
+      'Happy Pongal to my dear family! May our lives be as sweet as sakkarai pongal.',
+      'May the new season of Uttarayana bring new hope and new success for everyone in our family.',
+      'Warm Sankranti wishes to you and the entire family. Have a joyful, safe, and blessed festival!',
+    ],
+  },
+  {
+    id: 'friends', label: 'Friends', title: 'Sankranti and Pongal wishes for friends', wishes: [
+      'Happy Sankranti, my friend! May your kite fly the highest and your year be the brightest.',
+      'Wishing you a Sankranti full of til-gud sweetness, kite battles, and great company. Enjoy the festival!',
+      'May this harvest season bring you everything you have been working hard for. Happy Makar Sankranti!',
+      'Happy Pongal, buddy! Eat well, celebrate well, and have a fantastic year ahead.',
+      'Let’s cut a few kites and share a lot of sweets. Happy Sankranti, my friend!',
+      'May your life be colourful like kites and sweet like jaggery. Happy Makar Sankranti!',
+      'Distance can’t stop festival wishes — sending you warm Sankranti greetings from far away!',
+      'Happy Bhogi, Sankranti, and Kanuma! Have a blast celebrating with your loved ones.',
+    ],
+  },
+  {
+    id: 'colleagues', label: 'Colleagues & clients', title: 'Professional Sankranti wishes for colleagues and clients', wishes: [
+      'Wishing you and your family a very happy Makar Sankranti. May this harvest season bring you prosperity and success.',
+      'Warm wishes on Sankranti and Pongal. Thank you for your continued support and partnership.',
+      'May the festival of harvest bring new opportunities and growth for you and your team. Happy Sankranti!',
+      'Happy Makar Sankranti! May this auspicious season bring clarity, energy, and success in all your plans.',
+      'Season’s greetings on Pongal. Wishing you a joyful festival and a rewarding year ahead.',
+      'Thank you for being a wonderful colleague. Wishing you a peaceful and happy Sankranti with your family.',
+      'May the Sun’s northward journey take your goals to new heights. Happy Makar Sankranti!',
+      'Wishing you a prosperous Sankranti and a year full of meaningful achievements.',
+    ],
+  },
+  {
+    id: 'short', label: 'Short WhatsApp messages', title: 'Short Sankranti 2027 messages for WhatsApp and status', wishes: [
+      'Happy Makar Sankranti! 🪁',
+      'Sweet words, sweet sweets, sweet Sankranti! 🍬',
+      'Fly high like a kite. Happy Sankranti! 🪁✨',
+      'Happy Pongal! Pongalo Pongal! 🍚',
+      'Happy Bhogi! New beginnings start today. 🔥',
+      'Til-gud ghya, god god bola! Happy Sankranti! 🌞',
+      'Harvest of joy, kites of hope. Happy Sankranti! 🌾',
+      'Wishing you a bright and sweet Sankranti 2027! ☀️',
+    ],
+  },
+  {
+    id: 'telugu', label: 'Telugu wishes', title: 'Sankranti wishes in Telugu (సంక్రాంతి శుభాకాంక్షలు)', wishes: [
+      'మీకు మరియు మీ కుటుంబ సభ్యులందరికీ మకర సంక్రాంతి శుభాకాంక్షలు!',
+      'భోగి మంటలు, రంగుల ముగ్గులు, గాలిపటాల సందడి — మీకు సంక్రాంతి శుభాకాంక్షలు!',
+      'ఈ సంక్రాంతి మీ ఇంట సిరిసంపదలు, సుఖసంతోషాలు నింపాలని కోరుకుంటున్నాను.',
+      'మీకు భోగి, సంక్రాంతి, కనుమ పండుగ శుభాకాంక్షలు!',
+      'కొత్త పంట, కొత్త ఆశలు, కొత్త ఆనందాలు — హ్యాపీ సంక్రాంతి!',
+      'ఈ పండుగ మీ జీవితంలో వెలుగులు నింపాలని ఆశిస్తూ, సంక్రాంతి శుభాకాంక్షలు.',
+    ],
+  },
+  {
+    id: 'other-languages', label: 'Tamil & Hindi wishes', title: 'Pongal wishes in Tamil and Sankranti wishes in Hindi', wishes: [
+      'இனிய பொங்கல் நல்வாழ்த்துக்கள்!',
+      'உங்களுக்கும் உங்கள் குடும்பத்தினருக்கும் இனிய தைப்பொங்கல் நல்வாழ்த்துக்கள்!',
+      'मकर संक्रांति की हार्दिक शुभकामनाएं!',
+      'आपको और आपके परिवार को मकर संक्रांति की हार्दिक शुभकामनाएं! तिल-गुड़ की मिठास आपके जीवन में बनी रहे।',
+    ],
+  },
+  {
+    id: 'inspirational', label: 'Inspirational', title: 'Inspirational Makar Sankranti messages', wishes: [
+      'Makar Sankranti marks the Sun moving north — a reminder that every life has a season of rising. May this be yours.',
+      'Like the farmer who waits patiently for the harvest, may your hard work bear rich fruit this year.',
+      'Let the Bhogi fire take away old habits and old worries. Step into Sankranti with a fresh mind.',
+      'A kite rises against the wind, not with it. May you face every challenge this year and rise higher.',
+      'Share sweets, share smiles, share gratitude — that is the true spirit of Sankranti.',
+      'May the longer, brighter days of Uttarayana bring more light into your thoughts and your life.',
+    ],
+  },
+];
+const wishCount = wishGroups.reduce((n, g) => n + g.wishes.length, 0);
+
+const pageUrl = 'https://santhosh-financial-dev.vercel.app/sankranti-pongal-2027';
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: 'Happy Makar Sankranti & Pongal 2027 Wishes and Free Greeting Cards with Your Name',
+    url: pageUrl,
+    description: `Free Makar Sankranti and Pongal 2027 greeting cards you can personalise with your name, plus ${wishCount} wishes in English, Telugu, Tamil and Hindi.`,
+    datePublished: '2026-12-31',
+    dateModified: '2026-12-31',
+    inLanguage: 'en',
+    image: 'https://santhosh-financial-dev.vercel.app/og/sankranti-pongal-2027.jpg',
+    author: { '@type': 'Person', name: 'Vidudala Santhosh Kumar', url: 'https://santhosh-financial-dev.vercel.app/about' },
+  },
+];
+---
+
+<SiteLayout
+  title="Happy Sankranti & Pongal 2027 Wishes, Greeting Cards with Name (Telugu, Tamil, Hindi)"
+  exactTitle
+  description={`Free Makar Sankranti, Bhogi, Pongal and Kanuma 2027 greeting cards with your name — download or share on WhatsApp. Plus ${wishCount} wishes in English, Telugu, Tamil and Hindi.`}
+  image="/og/sankranti-pongal-2027.jpg"
+  jsonLd={jsonLd}
+  wide
+>
+  <header class="text-center mb-12 space-y-5">
+    <p class="text-5xl" aria-hidden="true">🪁</p>
+    <h1 class="text-4xl md:text-6xl font-black tracking-tight bg-gradient-to-br from-amber-200 via-amber-400 to-orange-500 bg-clip-text text-transparent">
+      Happy Sankranti &amp; Pongal 2027 Wishes and Greeting Cards
+    </h1>
+    <p class="text-lg text-slate-400 max-w-2xl mx-auto leading-relaxed">
+      Make a free Makar Sankranti, Bhogi or Pongal greeting card with your name in seconds. Type your name, pick a
+      design, and download it as an image or share it on WhatsApp. Scroll down for {wishCount} wishes in English,
+      Telugu, Tamil, and Hindi.
+    </p>
+    <p class="text-sm text-slate-500">Bhogi: Thu 14 Jan 2027 · Makar Sankranti / Pongal: Fri 15 Jan · Kanuma: Sat 16 Jan <span class="whitespace-nowrap">(dates can vary by region)</span></p>
+    <nav aria-label="On this page" class="flex flex-wrap justify-center gap-2 text-xs font-mono">
+      <a href="#cards" class="rounded-full border border-slate-800 px-3 py-1.5 text-slate-400 hover:text-amber-400">Greeting cards</a>
+      {wishGroups.map((g) => (
+        <a href={`#${g.id}`} class="rounded-full border border-slate-800 px-3 py-1.5 text-slate-400 hover:text-amber-400">{g.label}</a>
+      ))}
+    </nav>
+    <p class="font-mono text-sm text-amber-400" id="countdown" aria-live="polite"></p>
+  </header>
+
+  <!-- Sender name -->
+  <div class="max-w-md mx-auto mb-12">
+    <label for="sender" class="block text-xs font-mono uppercase tracking-widest text-slate-500 mb-2 text-center">Your name (optional — added as a signature)</label>
+    <input
+      id="sender"
+      type="text"
+      maxlength="40"
+      placeholder="e.g. Ravi & Family (optional)"
+      class="w-full rounded-2xl bg-slate-900 border border-slate-700 px-5 py-3 text-center text-white placeholder-slate-600 focus:outline-none focus:border-amber-500"
+    />
+  </div>
+
+  <!-- Cards -->
+  <h2 id="cards" class="sr-only">Free Makar Sankranti and Pongal 2027 greeting cards with your name</h2>
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    {cards.map((c) => (
+      <article class="flex flex-col gap-3" data-card={c.id}>
+        <div
+          class="ny-card relative aspect-[4/5] rounded-[1.75rem] overflow-hidden shadow-2xl"
+          style={`background: radial-gradient(120% 80% at 50% 0%, rgba(255,255,255,0.14), transparent 60%), linear-gradient(160deg, ${c.from}, ${c.to}); --accent: ${c.accent};`}
+        >
+          <span class="ny-sparkle" aria-hidden="true"></span>
+          <div class="ny-frame">
+            <p class="ny-label">Makar Sankranti</p>
+            <div class="ny-center">
+              <p class="ny-year">2027</p>
+              <h2 class="ny-title">{c.title}</h2>
+              <p class="ny-divider" aria-hidden="true"><span></span>◆<span></span></p>
+              <p class="ny-message">{c.message}</p>
+              <p class="ny-sign" hidden>With warm wishes,<span class="sender-name"></span></p>
+            </div>
+            <p class="ny-url">santhosh-financial-dev.vercel.app</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-2 text-xs font-bold">
+          <button type="button" class="ny-copy rounded-xl border border-slate-700 bg-slate-900 py-2.5 hover:border-amber-500 hover:text-amber-400 transition-colors"
+            data-title={c.title} data-message={c.message}>Copy</button>
+          <button type="button" class="ny-share rounded-xl border border-slate-700 bg-slate-900 py-2.5 hover:border-emerald-500 hover:text-emerald-400 transition-colors"
+            data-title={c.title} data-message={c.message}>Share</button>
+          <button type="button" class="ny-download rounded-xl border border-slate-700 bg-slate-900 py-2.5 hover:border-sky-500 hover:text-sky-400 transition-colors"
+            data-id={c.id} data-emoji={c.emoji} data-title={c.title} data-message={c.message}
+            data-from={c.from} data-to={c.to} data-accent={c.accent}>Download</button>
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <!-- Text wishes -->
+  <section class="mt-24 space-y-16">
+    <header class="text-center max-w-2xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-black text-white tracking-tight">{wishCount} Sankranti and Pongal 2027 wishes</h2>
+      <p class="mt-3 text-slate-400">Tap <strong class="text-slate-200">Copy</strong> on any message, then paste it into WhatsApp, Instagram, a text, or an email.</p>
+    </header>
+    {wishGroups.map((g) => (
+      <div id={g.id} class="scroll-mt-28">
+        <h3 class="text-2xl font-bold text-white mb-5">{g.title}</h3>
+        <ul class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {g.wishes.map((w) => (
+            <li class="flex gap-4 items-start justify-between rounded-2xl border border-slate-800 bg-slate-900/60 p-5">
+              <p class="text-slate-300 leading-relaxed">{w}</p>
+              <button type="button" class="ny-copy-text shrink-0 rounded-xl border border-slate-700 px-3 py-1.5 text-xs font-bold hover:border-amber-500 hover:text-amber-400 transition-colors" data-text={w}>Copy</button>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </section>
+
+  <!-- FAQ -->
+  <section class="prose mx-auto mt-24">
+    <h2>Frequently asked questions</h2>
+    <h3>When is Makar Sankranti 2027?</h3>
+    <p>
+      In the Telugu states, the festival runs over four days: Bhogi on Thursday 14 January 2027, Makar Sankranti on
+      Friday 15 January, Kanuma on Saturday 16 January, and Mukkanuma on Sunday 17 January. Some calendars mark Makar
+      Sankranti on 14 January, so check your local panchang.
+    </p>
+    <h3>What is Makar Sankranti?</h3>
+    <p>
+      Makar Sankranti marks the Sun's entry into Makara (Capricorn) and the start of Uttarayana, its northward journey.
+      It is a harvest and thanksgiving festival celebrated across India — as Pongal in Tamil Nadu, Sankranti with Bhogi
+      and Kanuma in Andhra Pradesh and Telangana, Uttarayan with kite flying in Gujarat, and Lohri and Maghi in Punjab.
+    </p>
+    <h3>How do I make a Sankranti card with my name?</h3>
+    <p>Type your name in the box at the top of this page. It appears on every card as a signature. Then tap <strong>Download</strong> to save the card as an image, or <strong>Share</strong> to send it straight to WhatsApp.</p>
+    <h3>Are these cards free?</h3>
+    <p>Yes. All cards and messages on this page are free for personal greetings — no sign-up needed.</p>
+    <h3>Is my name saved anywhere?</h3>
+    <p>Your name is only stored in your own browser. It is never sent to a server. See the <a href="/privacy-policy">privacy policy</a>.</p>
+    <p>Looking for New Year greetings too? See the <a href="/new-year-2027">New Year 2027 wishes and cards</a>.</p>
+  </section>
+
+
+
+  <p id="ny-toast" role="status" class="fixed bottom-6 left-1/2 -translate-x-1/2 rounded-full bg-amber-500 text-slate-950 font-bold text-sm px-5 py-2.5 shadow-xl opacity-0 pointer-events-none transition-opacity"></p>
+</SiteLayout>
+
+<style>
+  .ny-card { container-type: inline-size; transition: transform 0.4s ease; }
+  .ny-card:hover { transform: translateY(-4px); }
+  .ny-sparkle {
+    position: absolute; inset: 0; pointer-events: none;
+    background-image:
+      radial-gradient(circle at 18% 14%, rgba(255,255,255,0.45) 0 1.5px, transparent 2.5px),
+      radial-gradient(circle at 84% 10%, rgba(255,255,255,0.4) 0 1.5px, transparent 2.5px),
+      radial-gradient(circle at 76% 24%, rgba(255,255,255,0.3) 0 1px, transparent 2px),
+      radial-gradient(circle at 10% 70%, rgba(255,255,255,0.25) 0 1px, transparent 2px),
+      radial-gradient(circle at 92% 78%, rgba(255,255,255,0.3) 0 1px, transparent 2px);
+  }
+  .ny-frame {
+    position: absolute; inset: 4.4cqw; border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+    border-radius: 3.4cqw; display: flex; flex-direction: column; align-items: center; text-align: center;
+    padding: 5.5cqw 6cqw 4cqw;
+  }
+  .ny-label { color: var(--accent); font-size: max(2.6cqw, 10px); font-weight: 600; letter-spacing: 0.35em; text-transform: uppercase; }
+  .ny-center { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; width: 100%; }
+  .ny-year {
+    font-family: Georgia, "Times New Roman", serif; font-size: 20cqw; line-height: 1; font-weight: 700;
+    color: var(--accent); letter-spacing: 0.02em;
+  }
+  .ny-title { font-family: Georgia, "Times New Roman", serif; font-size: 6.6cqw; line-height: 1.15; font-weight: 700; color: #fff; margin-top: 1.5cqw; }
+  .ny-divider { display: flex; align-items: center; gap: 2.2cqw; color: var(--accent); font-size: 2.4cqw; margin: 4.2cqw 0; }
+  .ny-divider span { display: block; width: 11cqw; height: 1px; background: color-mix(in srgb, var(--accent) 70%, transparent); }
+  .ny-message { color: rgba(255,255,255,0.92); font-size: 3.9cqw; line-height: 1.5; max-width: 74cqw; }
+  .ny-sign { margin-top: 5cqw; color: rgba(255,255,255,0.75); font-size: 2.8cqw; font-style: italic; display: flex; flex-direction: column; gap: 0.6cqw; }
+  .ny-sign[hidden] { display: none; }
+  .ny-sign .sender-name { color: var(--accent); font-style: normal; font-weight: 700; font-size: 3.9cqw; }
+  .ny-url { color: rgba(255,255,255,0.65); font-size: max(2.3cqw, 10px); letter-spacing: 0.06em; }
+</style>
+
+<script is:inline>
+  (function () {
+        const PAGE_URL = 'https://santhosh-financial-dev.vercel.app/sankranti-pongal-2027';
+    const input = document.getElementById('sender');
+    const toast = document.getElementById('ny-toast');
+
+    // Remember the visitor's name on this device only
+    try { const saved = localStorage.getItem('ny2027-name'); if (saved) input.value = saved; } catch (e) {}
+
+    const senderName = () => input.value.trim();
+    const updateNames = () => {
+      document.querySelectorAll('.sender-name').forEach((el) => { el.textContent = senderName(); });
+      document.querySelectorAll('.ny-sign').forEach((el) => { el.hidden = !senderName(); });
+      try { localStorage.setItem('ny2027-name', input.value.trim()); } catch (e) {}
+    };
+    input.addEventListener('input', updateNames);
+    updateNames();
+
+    let toastTimer;
+    const showToast = (text) => {
+      toast.textContent = text;
+      toast.style.opacity = '1';
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { toast.style.opacity = '0'; }, 2200);
+    };
+
+    const wishText = (btn) =>
+      `🪁 Happy Makar Sankranti 2027 🪁\n\n${btn.dataset.title}\n${btn.dataset.message}` +
+      (senderName() ? `\n\nWith warm wishes,\n${senderName()}` : '') +
+      `\n\nMake your own card: ${PAGE_URL}`;
+
+    document.querySelectorAll('.ny-copy').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(wishText(btn)); showToast('Wish copied — paste it anywhere'); }
+        catch (e) { showToast('Copy not allowed in this browser'); }
+      });
+    });
+
+    document.querySelectorAll('.ny-copy-text').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const text = btn.dataset.text + (senderName() ? `\n— ${senderName()}` : '') + `\n\n${PAGE_URL}`;
+        try { await navigator.clipboard.writeText(text); showToast('Message copied — paste it anywhere'); }
+        catch (e) { showToast('Copy not allowed in this browser'); }
+      });
+    });
+
+    document.querySelectorAll('.ny-share').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const text = wishText(btn);
+        if (navigator.share) {
+          try { await navigator.share({ title: btn.dataset.title, text }); } catch (e) { /* cancelled */ }
+        } else {
+          window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener');
+        }
+      });
+    });
+
+    // Draw the card on a canvas and save it as a PNG (1080x1350, good for WhatsApp/Instagram)
+    const wrap = (ctx, text, maxWidth) => {
+      const words = text.split(' '); const lines = []; let line = '';
+      for (const w of words) {
+        const test = line ? line + ' ' + w : w;
+        if (ctx.measureText(test).width > maxWidth && line) { lines.push(line); line = w; } else { line = test; }
+      }
+      if (line) lines.push(line);
+      return lines;
+    };
+
+    document.querySelectorAll('.ny-download').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const d = btn.dataset; const W = 1080, H = 1350; const u = W / 100; // 1u = 1% of width (matches cqw on the page)
+        const c = document.createElement('canvas'); c.width = W; c.height = H;
+        const ctx = c.getContext('2d');
+
+        // background: gradient + soft top glow
+        const g = ctx.createLinearGradient(0, 0, W * 0.6, H); g.addColorStop(0, d.from); g.addColorStop(1, d.to);
+        ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+        const glow = ctx.createRadialGradient(W / 2, 0, 0, W / 2, 0, H * 0.75);
+        glow.addColorStop(0, 'rgba(255,255,255,0.14)'); glow.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
+
+        // sparkles
+        ctx.fillStyle = 'rgba(255,255,255,0.4)';
+        [[0.18, 0.14, 3], [0.84, 0.10, 3], [0.76, 0.24, 2], [0.10, 0.70, 2], [0.92, 0.78, 2], [0.30, 0.88, 1.5]].forEach(([x, y, r]) => {
+          ctx.beginPath(); ctx.arc(x * W, y * H, r, 0, Math.PI * 2); ctx.fill();
+        });
+
+        // inner frame
+        const inset = 4.4 * u, rad = 3.4 * u;
+        ctx.strokeStyle = d.accent; ctx.globalAlpha = 0.45; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.roundRect(inset, inset, W - inset * 2, H - inset * 2, rad); ctx.stroke();
+        ctx.globalAlpha = 1;
+
+        const serif = (w, px) => `${w} ${px}px Georgia, "Times New Roman", serif`;
+        const sans = (w, px, style = '') => `${style} ${w} ${px}px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`;
+        ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+        const cx = W / 2;
+
+        const spaced = (text, x, y, spacing) => {
+          const chars = [...text]; const widths = chars.map((ch) => ctx.measureText(ch).width);
+          const total = widths.reduce((a, b) => a + b, 0) + spacing * (chars.length - 1);
+          let px = x - total / 2; ctx.textAlign = 'left';
+          chars.forEach((ch, i) => { ctx.fillText(ch, px, y); px += widths[i] + spacing; });
+          ctx.textAlign = 'center';
+        };
+
+        // top label
+        ctx.fillStyle = d.accent; ctx.font = sans(600, 2.6 * u);
+        spaced("MAKAR SANKRANTI", cx, inset + 8.5 * u, 2.6 * u * 0.35);
+
+        // measure the centred block
+        ctx.font = sans(400, 3.9 * u);
+        const msgLines = wrap(ctx, d.message, 74 * u);
+        const name = senderName();
+        const yearH = 20 * u, titleH = 6.6 * u * 1.15, divH = 2.4 * u, msgLH = 3.9 * u * 1.5;
+        const blockH = yearH + 1.5 * u + titleH + 4.2 * u * 2 + divH + msgLines.length * msgLH + (name ? 5 * u + 2.8 * u + 0.6 * u + 3.9 * u * 1.2 : 0);
+        const top = inset + 12 * u, bottom = H - inset - 8 * u;
+        let y = top + (bottom - top - blockH) / 2;
+
+        // 2027
+        ctx.fillStyle = d.accent; ctx.font = serif(700, 20 * u);
+        y += yearH * 0.82; ctx.fillText('2027', cx, y); y += yearH * 0.18;
+
+        // title
+        ctx.fillStyle = '#ffffff'; ctx.font = serif(700, 6.6 * u);
+        y += 1.5 * u + 6.6 * u * 0.9; ctx.fillText(d.title, cx, y); y += 6.6 * u * 0.25;
+
+        // divider ◆
+        y += 4.2 * u + divH / 2;
+        ctx.strokeStyle = d.accent; ctx.globalAlpha = 0.7; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(cx - 2.2 * u - 11 * u, y); ctx.lineTo(cx - 2.2 * u, y);
+        ctx.moveTo(cx + 2.2 * u, y); ctx.lineTo(cx + 2.2 * u + 11 * u, y); ctx.stroke();
+        ctx.globalAlpha = 1; ctx.fillStyle = d.accent;
+        const s = 0.9 * u; ctx.beginPath(); ctx.moveTo(cx, y - s); ctx.lineTo(cx + s, y); ctx.lineTo(cx, y + s); ctx.lineTo(cx - s, y); ctx.closePath(); ctx.fill();
+        y += divH / 2 + 4.2 * u;
+
+        // message
+        ctx.fillStyle = 'rgba(255,255,255,0.92)'; ctx.font = sans(400, 3.9 * u);
+        msgLines.forEach((l) => { y += msgLH; ctx.fillText(l, cx, y - msgLH * 0.3); });
+
+        // optional sign-off
+        if (name) {
+          y += 5 * u + 2.8 * u;
+          ctx.fillStyle = 'rgba(255,255,255,0.75)'; ctx.font = sans(400, 2.8 * u, 'italic');
+          ctx.fillText('With warm wishes,', cx, y);
+          y += 0.6 * u + 3.9 * u * 1.1;
+          ctx.fillStyle = d.accent; ctx.font = sans(700, 3.9 * u);
+          ctx.fillText(name, cx, y);
+        }
+
+        // web address
+        ctx.fillStyle = 'rgba(255,255,255,0.6)'; ctx.font = sans(500, 2.3 * u);
+        spaced('santhosh-financial-dev.vercel.app', cx, H - inset - 4 * u, 2.3 * u * 0.06);
+
+        const a = document.createElement('a');
+        a.download = `sankranti-2027-${d.id}.png`;
+        a.href = c.toDataURL('image/png');
+        a.click();
+        showToast('Card downloaded');
+      });
+    });
+
+    // Countdown to Bhogi (00:00 IST on 14 Jan 2027 = 18:30 UTC on 13 Jan)
+    const target = Date.UTC(2027, 0, 13, 18, 30, 0);
+    const el = document.getElementById('countdown');
+    const tick = () => {
+      const ms = target - Date.now();
+      if (ms <= 0) { el.textContent = '🪁 Happy Bhogi, Sankranti & Kanuma!'; return; }
+      const d = Math.floor(ms / 8.64e7), h = Math.floor((ms % 8.64e7) / 3.6e6), m = Math.floor((ms % 3.6e6) / 6e4);
+      el.textContent = `${d} days ${h}h ${String(m).padStart(2, '0')}m until Bhogi (IST)`;
+      setTimeout(tick, 30000);
+    };
+    tick();
+  })();
+</script>

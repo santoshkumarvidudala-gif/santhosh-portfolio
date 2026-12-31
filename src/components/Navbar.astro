@@ -43,7 +43,8 @@ const navClass = (href: string) =>
         <span class="px-1.5 py-0.5 text-[9px] bg-red-600/30 border border-red-500/40 rounded text-red-300 font-mono">GAME HUB</span>
       </a>
 
-      <a href="/new-year-2027" data-ny-link class={navClass('/new-year-2027')}>🎉 New Year Cards</a>
+      <a href="/new-year-2027" data-until="2027-01-01" class={navClass('/new-year-2027')}>🎉 New Year</a>
+      <a href="/sankranti-pongal-2027" data-from="2027-01-02" data-until="2027-01-20" class={navClass('/sankranti-pongal-2027')}>🪁 Sankranti</a>
       <a href="/about" class={navClass('/about')}>About</a>
       {hasPosts && <a href="/blog" class={navClass('/blog')}>Blog</a>}
 
@@ -76,7 +77,8 @@ const navClass = (href: string) =>
     <div class="flex gap-1 px-3 py-2 font-mono text-[11px] uppercase tracking-wider font-semibold whitespace-nowrap">
       <a href="/" class={navClass('')}>Home</a>
       <a href="/dragon-king" class={navClass('/dragon-king')}>Dragon King</a>
-      <a href="/new-year-2027" data-ny-link class={navClass('/new-year-2027')}>🎉 New Year</a>
+      <a href="/new-year-2027" data-until="2027-01-01" class={navClass('/new-year-2027')}>🎉 New Year</a>
+      <a href="/sankranti-pongal-2027" data-from="2027-01-02" data-until="2027-01-20" class={navClass('/sankranti-pongal-2027')}>🪁 Sankranti</a>
       <a href="/about" class={navClass('/about')}>About</a>
       {hasPosts && <a href="/blog" class={navClass('/blog')}>Blog</a>}
       <a href="/contact" class={navClass('/contact')}>Contact</a>
@@ -84,5 +86,10 @@ const navClass = (href: string) =>
   </nav>
 </header>
 <script is:inline>
-  if (Date.now() > Date.UTC(2027, 0, 31, 18, 30)) document.querySelectorAll('[data-ny-link]').forEach((el) => el.remove());
+  // Festival links: hide each one after its end date (end of that day, IST)
+  document.querySelectorAll('[data-until]').forEach((el) => {
+    const now = Date.now();
+    const from = el.dataset.from ? new Date(el.dataset.from + 'T00:00:00+05:30').getTime() : 0;
+    if (now < from || now > new Date(el.dataset.until + 'T23:59:59+05:30').getTime()) el.remove();
+  });
 </script>

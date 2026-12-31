@@ -44,7 +44,7 @@ const emailContact = "mailto:preregisterdragonking@gmail.com";
 		<main class="max-w-7xl mx-auto px-5 py-8 md:py-16">
 
 			<!-- New Year 2027 banner (hides itself after 31 Jan 2027) -->
-			<a id="ny-banner" href="/new-year-2027" class="group mb-10 flex flex-col sm:flex-row items-center justify-between gap-4 rounded-[2rem] border border-amber-500/30 bg-gradient-to-r from-indigo-950 via-violet-900/70 to-amber-900/60 px-7 py-5 hover:border-amber-400 transition-colors">
+			<a data-from="2026-12-01" data-until="2027-01-01" href="/new-year-2027" class="group mb-10 flex flex-col sm:flex-row items-center justify-between gap-4 rounded-[2rem] border border-amber-500/30 bg-gradient-to-r from-indigo-950 via-violet-900/70 to-amber-900/60 px-7 py-5 hover:border-amber-400 transition-colors">
 				<div class="flex items-center gap-4 text-center sm:text-left">
 					<span class="text-4xl" aria-hidden="true">🎆</span>
 					<div>
@@ -54,8 +54,24 @@ const emailContact = "mailto:preregisterdragonking@gmail.com";
 				</div>
 				<span class="shrink-0 rounded-xl bg-amber-500 px-5 py-2.5 text-sm font-bold text-slate-950 group-hover:bg-amber-400">Get your cards →</span>
 			</a>
+			<a data-from="2027-01-02" data-until="2027-01-20" href="/sankranti-pongal-2027" class="group mb-10 flex flex-col sm:flex-row items-center justify-between gap-4 rounded-[2rem] border border-amber-500/30 bg-gradient-to-r from-orange-950 via-amber-900/70 to-sky-900/60 px-7 py-5 hover:border-amber-400 transition-colors">
+				<div class="flex items-center gap-4 text-center sm:text-left">
+					<span class="text-4xl" aria-hidden="true">🪁</span>
+					<div>
+						<p class="text-xl md:text-2xl font-black text-white">Happy Sankranti &amp; Pongal 2027!</p>
+						<p class="text-sm text-slate-300">Free greeting cards with your name, plus wishes in English, Telugu, Tamil &amp; Hindi.</p>
+					</div>
+				</div>
+				<span class="shrink-0 rounded-xl bg-amber-500 px-5 py-2.5 text-sm font-bold text-slate-950 group-hover:bg-amber-400">Get your cards →</span>
+			</a>
 			<script is:inline>
-				if (Date.now() > Date.UTC(2027, 0, 31, 18, 30)) document.getElementById('ny-banner')?.remove();
+				// Show each festival banner only between its dates (IST)
+				document.querySelectorAll('a[data-from][data-until]').forEach((el) => {
+					const now = Date.now();
+					const from = new Date(el.dataset.from + 'T00:00:00+05:30').getTime();
+					const until = new Date(el.dataset.until + 'T23:59:59+05:30').getTime();
+					if (now < from || now > until) el.remove();
+				});
 			</script>
 			
 			<!-- Hero Header -->
