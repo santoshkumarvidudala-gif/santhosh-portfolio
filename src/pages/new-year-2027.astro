@@ -1,0 +1,257 @@
+---
+// src/pages/new-year-2027.astro — shareable New Year 2027 greeting cards
+import SiteLayout from '../layouts/SiteLayout.astro';
+
+// Each card: colours are used both for the on-page card (CSS) and the downloadable image (canvas)
+const cards = [
+  {
+    id: 'fireworks',
+    emoji: '🎆',
+    title: 'Happy New Year 2027',
+    message: 'May the new year light up your days like fireworks in the midnight sky — bright, bold, and full of wonder.',
+    from: '#1e1b4b', to: '#7c3aed', accent: '#fbbf24',
+  },
+  {
+    id: 'fresh-start',
+    emoji: '🌅',
+    title: 'A Fresh Start',
+    message: '365 new pages, one beautiful story. Wishing you the courage to write your best chapter yet in 2027.',
+    from: '#7c2d12', to: '#f59e0b', accent: '#fff7ed',
+  },
+  {
+    id: 'family',
+    emoji: '🏡',
+    title: 'Joy at Home',
+    message: 'Wishing you and your family a year of good health, warm laughter, and many happy moments together.',
+    from: '#064e3b', to: '#10b981', accent: '#fef3c7',
+  },
+  {
+    id: 'success',
+    emoji: '🚀',
+    title: 'Dream Big in 2027',
+    message: 'New goals, new launches, new wins. May every idea you start this year find its way to success.',
+    from: '#0c4a6e', to: '#0ea5e9', accent: '#fde68a',
+  },
+  {
+    id: 'prosperity',
+    emoji: '✨',
+    title: 'Prosperous New Year',
+    message: 'May 2027 bring you peace of mind, steady growth, and prosperity in everything you do.',
+    from: '#422006', to: '#ca8a04', accent: '#fffbeb',
+  },
+  {
+    id: 'gamer',
+    emoji: '🐉',
+    title: 'Level Up in 2027',
+    message: 'New year, new quest. May you defeat every boss, collect every reward, and unlock your next level.',
+    from: '#450a0a', to: '#dc2626', accent: '#fcd34d',
+  },
+];
+---
+
+<SiteLayout
+  title="New Year 2027 Wishes"
+  description="Free New Year 2027 greeting cards from Vidudala Santhosh Kumar. Add your name, then copy, share on WhatsApp, or download each card as an image."
+  wide
+>
+  <header class="text-center mb-12 space-y-5">
+    <p class="text-5xl" aria-hidden="true">🎉</p>
+    <h1 class="text-4xl md:text-6xl font-black tracking-tight bg-gradient-to-br from-amber-200 via-amber-400 to-orange-500 bg-clip-text text-transparent">
+      Happy New Year 2027
+    </h1>
+    <p class="text-lg text-slate-400 max-w-2xl mx-auto leading-relaxed">
+      Thank you for visiting this year. Here are a few greeting cards for you to send to family, friends, and
+      colleagues. Add your name, pick a card, and share it — or download it as an image.
+    </p>
+    <p class="font-mono text-sm text-amber-400" id="countdown" aria-live="polite"></p>
+  </header>
+
+  <!-- Sender name -->
+  <div class="max-w-md mx-auto mb-12">
+    <label for="sender" class="block text-xs font-mono uppercase tracking-widest text-slate-500 mb-2 text-center">Your name (shown on the cards)</label>
+    <input
+      id="sender"
+      type="text"
+      maxlength="40"
+      placeholder="e.g. Santhosh & Family"
+      class="w-full rounded-2xl bg-slate-900 border border-slate-700 px-5 py-3 text-center text-white placeholder-slate-600 focus:outline-none focus:border-amber-500"
+    />
+  </div>
+
+  <!-- Cards -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    {cards.map((c) => (
+      <article class="flex flex-col gap-3" data-card={c.id}>
+        <div
+          class="ny-card relative aspect-[4/5] rounded-[2rem] p-7 flex flex-col justify-between overflow-hidden shadow-2xl"
+          style={`background: linear-gradient(145deg, ${c.from}, ${c.to}); color: ${c.accent};`}
+        >
+          <span class="ny-sparkle" aria-hidden="true"></span>
+          <div class="relative">
+            <p class="text-5xl" aria-hidden="true">{c.emoji}</p>
+            <p class="mt-4 font-mono text-xs uppercase tracking-[0.25em] opacity-80">2027</p>
+            <h2 class="mt-1 text-3xl font-black leading-tight text-white">{c.title}</h2>
+          </div>
+          <p class="relative text-base leading-relaxed text-white/90">{c.message}</p>
+          <p class="relative font-semibold text-sm">— <span class="sender-name">Santhosh Kumar</span></p>
+        </div>
+        <div class="grid grid-cols-3 gap-2 text-xs font-bold">
+          <button type="button" class="ny-copy rounded-xl border border-slate-700 bg-slate-900 py-2.5 hover:border-amber-500 hover:text-amber-400 transition-colors"
+            data-title={c.title} data-message={c.message}>Copy</button>
+          <button type="button" class="ny-share rounded-xl border border-slate-700 bg-slate-900 py-2.5 hover:border-emerald-500 hover:text-emerald-400 transition-colors"
+            data-title={c.title} data-message={c.message}>Share</button>
+          <button type="button" class="ny-download rounded-xl border border-slate-700 bg-slate-900 py-2.5 hover:border-sky-500 hover:text-sky-400 transition-colors"
+            data-id={c.id} data-emoji={c.emoji} data-title={c.title} data-message={c.message}
+            data-from={c.from} data-to={c.to} data-accent={c.accent}>Download</button>
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <section class="prose mx-auto mt-20">
+    <h2>A note for the new year</h2>
+    <p>
+      2026 was a year of building for me: shipping updates to <a href="https://play.google.com/store/apps/details?id=com.snap2contacts" target="_blank" rel="noopener noreferrer">Snap2Contacts</a>,
+      working on <a href="/dragon-king">Dragon King</a>, and balancing all of it with my work in banking. Thank you to
+      everyone who downloaded an app, sent feedback, or simply stopped by.
+    </p>
+    <p>
+      In 2027 I'm planning to write more here about what I learn — Android, Unity, and technology in finance. If
+      there's a topic you'd like me to cover, <a href="/contact">let me know</a>.
+    </p>
+    <p>Wishing you a healthy, happy, and successful 2027.</p>
+  </section>
+
+  <p id="ny-toast" role="status" class="fixed bottom-6 left-1/2 -translate-x-1/2 rounded-full bg-amber-500 text-slate-950 font-bold text-sm px-5 py-2.5 shadow-xl opacity-0 pointer-events-none transition-opacity"></p>
+</SiteLayout>
+
+<style>
+  .ny-sparkle {
+    position: absolute; inset: 0; pointer-events: none;
+    background-image:
+      radial-gradient(circle at 80% 15%, rgba(255,255,255,0.35) 0 2px, transparent 3px),
+      radial-gradient(circle at 65% 30%, rgba(255,255,255,0.25) 0 1.5px, transparent 2.5px),
+      radial-gradient(circle at 90% 40%, rgba(255,255,255,0.3) 0 1px, transparent 2px),
+      radial-gradient(circle at 75% 8%, rgba(255,255,255,0.2) 0 1px, transparent 2px),
+      radial-gradient(circle at 100% 0%, rgba(255,255,255,0.18), transparent 45%);
+  }
+  .ny-card { transition: transform 0.4s ease; }
+  .ny-card:hover { transform: translateY(-4px) rotate(-0.5deg); }
+</style>
+
+<script is:inline>
+  (function () {
+    const DEFAULT_NAME = 'Santhosh Kumar';
+    const PAGE_URL = 'https://santhosh-financial-dev.vercel.app/new-year-2027';
+    const input = document.getElementById('sender');
+    const toast = document.getElementById('ny-toast');
+
+    // Remember the visitor's name on this device only
+    try { const saved = localStorage.getItem('ny2027-name'); if (saved) input.value = saved; } catch (e) {}
+
+    const senderName = () => input.value.trim() || DEFAULT_NAME;
+    const updateNames = () => {
+      document.querySelectorAll('.sender-name').forEach((el) => { el.textContent = senderName(); });
+      try { localStorage.setItem('ny2027-name', input.value.trim()); } catch (e) {}
+    };
+    input.addEventListener('input', updateNames);
+    updateNames();
+
+    let toastTimer;
+    const showToast = (text) => {
+      toast.textContent = text;
+      toast.style.opacity = '1';
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { toast.style.opacity = '0'; }, 2200);
+    };
+
+    const wishText = (btn) =>
+      `🎉 ${btn.dataset.title}!\n\n${btn.dataset.message}\n\n— ${senderName()}\n\nMake your own card: ${PAGE_URL}`;
+
+    document.querySelectorAll('.ny-copy').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(wishText(btn)); showToast('Wish copied — paste it anywhere'); }
+        catch (e) { showToast('Copy not allowed in this browser'); }
+      });
+    });
+
+    document.querySelectorAll('.ny-share').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const text = wishText(btn);
+        if (navigator.share) {
+          try { await navigator.share({ title: btn.dataset.title, text }); } catch (e) { /* cancelled */ }
+        } else {
+          window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener');
+        }
+      });
+    });
+
+    // Draw the card on a canvas and save it as a PNG (1080x1350, good for WhatsApp/Instagram)
+    const wrap = (ctx, text, maxWidth) => {
+      const words = text.split(' '); const lines = []; let line = '';
+      for (const w of words) {
+        const test = line ? line + ' ' + w : w;
+        if (ctx.measureText(test).width > maxWidth && line) { lines.push(line); line = w; } else { line = test; }
+      }
+      if (line) lines.push(line);
+      return lines;
+    };
+
+    document.querySelectorAll('.ny-download').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const d = btn.dataset; const W = 1080, H = 1350, P = 96;
+        const c = document.createElement('canvas'); c.width = W; c.height = H;
+        const ctx = c.getContext('2d');
+        const g = ctx.createLinearGradient(0, 0, W, H); g.addColorStop(0, d.from); g.addColorStop(1, d.to);
+        ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+
+        // sparkles
+        ctx.fillStyle = 'rgba(255,255,255,0.35)';
+        [[0.8, 0.12, 6], [0.66, 0.26, 4], [0.9, 0.36, 3], [0.74, 0.06, 3], [0.55, 0.14, 2], [0.86, 0.22, 2]].forEach(([x, y, r]) => {
+          ctx.beginPath(); ctx.arc(x * W, y * H, r, 0, Math.PI * 2); ctx.fill();
+        });
+
+        const font = (w, s) => `${w} ${s}px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`;
+        ctx.textBaseline = 'top';
+        ctx.font = `150px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;
+        ctx.fillText(d.emoji, P, P);
+
+        ctx.fillStyle = d.accent; ctx.font = font(700, 34);
+        ctx.fillText('2 0 2 7', P, P + 210);
+
+        ctx.fillStyle = '#ffffff'; ctx.font = font(900, 88);
+        let y = P + 265;
+        wrap(ctx, d.title, W - P * 2).forEach((l) => { ctx.fillText(l, P, y); y += 98; });
+
+        ctx.font = font(500, 46); ctx.fillStyle = 'rgba(255,255,255,0.92)';
+        const msgLines = wrap(ctx, d.message, W - P * 2);
+        let my = H - P - 90 - msgLines.length * 64;
+        msgLines.forEach((l) => { ctx.fillText(l, P, my); my += 64; });
+
+        ctx.fillStyle = d.accent; ctx.font = font(700, 44);
+        ctx.fillText('— ' + senderName(), P, H - P - 50);
+
+        ctx.fillStyle = 'rgba(255,255,255,0.5)'; ctx.font = font(500, 24);
+        ctx.fillText('santhosh-financial-dev.vercel.app', P, H - 56);
+
+        const a = document.createElement('a');
+        a.download = `new-year-2027-${d.id}.png`;
+        a.href = c.toDataURL('image/png');
+        a.click();
+        showToast('Card downloaded');
+      });
+    });
+
+    // Countdown to midnight IST (00:00 on 1 Jan 2027, UTC+05:30)
+    const target = Date.UTC(2026, 11, 31, 18, 30, 0);
+    const el = document.getElementById('countdown');
+    const tick = () => {
+      const ms = target - Date.now();
+      if (ms <= 0) { el.textContent = '🎊 It\'s 2027 in India — Happy New Year!'; return; }
+      const h = Math.floor(ms / 3.6e6), m = Math.floor((ms % 3.6e6) / 6e4), s = Math.floor((ms % 6e4) / 1000);
+      el.textContent = `${h}h ${String(m).padStart(2, '0')}m ${String(s).padStart(2, '0')}s until 2027 (IST)`;
+      setTimeout(tick, 1000);
+    };
+    tick();
+  })();
+</script>

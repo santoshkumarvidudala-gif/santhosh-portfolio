@@ -7,9 +7,11 @@ import Footer from '../components/Footer.astro';
 interface Props {
   title: string;
   description: string;
+  wide?: boolean;
+  image?: string;
 }
 
-const { title, description } = Astro.props;
+const { title, description, wide = false, image } = Astro.props;
 const fullTitle = `${title} | Vidudala Santhosh Kumar`;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://santhosh-financial-dev.vercel.app');
 ---
@@ -26,13 +28,14 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://santhosh-fi
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
+    {image && <meta property="og:image" content={new URL(image, canonical)} />}
 
     <meta name="google-adsense-account" content="ca-pub-7816244517423569" />
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7816244517423569" crossorigin="anonymous"></script>
   </head>
   <body class="bg-slate-950 text-slate-200 selection:bg-amber-500/30 font-sans antialiased overflow-x-hidden">
     <Navbar />
-    <main class="max-w-3xl mx-auto px-5 py-12 md:py-20">
+    <main class={`${wide ? 'max-w-6xl' : 'max-w-3xl'} mx-auto px-5 py-12 md:py-20`}>
       <slot />
     </main>
     <Footer />

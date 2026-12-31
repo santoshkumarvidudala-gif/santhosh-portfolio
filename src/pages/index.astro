@@ -41,6 +41,21 @@ const emailContact = "mailto:preregisterdragonking@gmail.com";
 		<Navbar />
 
 		<main class="max-w-7xl mx-auto px-5 py-8 md:py-16">
+
+			<!-- New Year 2027 banner (hides itself after 31 Jan 2027) -->
+			<a id="ny-banner" href="/new-year-2027" class="group mb-10 flex flex-col sm:flex-row items-center justify-between gap-4 rounded-[2rem] border border-amber-500/30 bg-gradient-to-r from-indigo-950 via-violet-900/70 to-amber-900/60 px-7 py-5 hover:border-amber-400 transition-colors">
+				<div class="flex items-center gap-4 text-center sm:text-left">
+					<span class="text-4xl" aria-hidden="true">🎆</span>
+					<div>
+						<p class="text-xl md:text-2xl font-black text-white">Happy New Year 2027!</p>
+						<p class="text-sm text-slate-300">Send free New Year wishes cards — add your name and share on WhatsApp.</p>
+					</div>
+				</div>
+				<span class="shrink-0 rounded-xl bg-amber-500 px-5 py-2.5 text-sm font-bold text-slate-950 group-hover:bg-amber-400">Get your cards →</span>
+			</a>
+			<script is:inline>
+				if (Date.now() > Date.UTC(2027, 0, 31, 18, 30)) document.getElementById('ny-banner')?.remove();
+			</script>
 			
 			<!-- Hero Header -->
 			<header class="mb-12 space-y-6 text-center md:text-left">

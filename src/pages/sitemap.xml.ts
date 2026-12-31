@@ -6,7 +6,7 @@ const SITE = 'https://santhosh-financial-dev.vercel.app';
 
 export const GET: APIRoute = () => {
   const paths = [
-    '/', '/about', '/dragon-king', '/contact', '/privacy-policy', '/terms',
+    '/', '/about', '/dragon-king', '/contact', '/privacy-policy', '/terms', '/new-year-2027',
     ...(hasPosts ? ['/blog', ...posts.map((p) => p.url)] : []),
   ];
 
