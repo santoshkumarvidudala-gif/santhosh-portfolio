@@ -10,7 +10,10 @@ export const GET: APIRoute = () => {
     ...(hasPosts ? ['/blog', ...posts.map((p) => p.url)] : []),
   ];
 
-  const urls = paths.map((p) => `  <url><loc>${SITE}${p}</loc></url>`).join('\n');
+  const lastmod: Record<string, string> = { '/new-year-2027': '2026-12-31', '/': '2026-12-31', '/about': '2026-12-31' };
+  const urls = paths
+    .map((p) => `  <url><loc>${SITE}${p}</loc>${lastmod[p] ? `<lastmod>${lastmod[p]}</lastmod>` : ''}</url>`)
+    .join('\n');
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls}

@@ -47,22 +47,113 @@ const cards = [
     from: '#450a0a', to: '#dc2626', accent: '#fcd34d',
   },
 ];
+
+// Text wishes, grouped so people (and search engines) can find the right tone quickly
+const wishGroups = [
+  {
+    id: 'family', label: 'Family', title: 'New Year 2027 wishes for family', wishes: [
+      'Happy New Year 2027! Thank you for being my safe place, my biggest cheerleaders, and my favourite people. May this year bring our family good health and many happy memories.',
+      'Wishing our family a year full of laughter at the dinner table, peaceful evenings, and dreams that come true one by one. Happy New Year!',
+      'To my parents: everything good in my life started with you. May 2027 give you health, rest, and every happiness you have given me.',
+      'May our home be filled with love, our hearts with gratitude, and our days with small joys in 2027. Happy New Year to the whole family!',
+      'New year, same family, endless love. Wishing you all a wonderful 2027 together.',
+      'Happy New Year to my wonderful family! May we celebrate more birthdays, festivals, and simple Sundays together this year.',
+      'Dear brother and sister, thank you for every laugh and every fight that made us closer. Here’s to a fantastic 2027!',
+      'May 2027 keep our family healthy, united, and blessed. Happy New Year with all my love.',
+    ],
+  },
+  {
+    id: 'friends', label: 'Friends', title: 'New Year 2027 wishes for friends', wishes: [
+      'Happy New Year, my friend! Thanks for the laughs, the late-night talks, and always showing up. Let’s make 2027 our best year yet.',
+      'Another year of friendship unlocked! Wishing you adventures, success, and plenty of reasons to smile in 2027.',
+      'Friends like you make every year better. May 2027 be as amazing as you are. Happy New Year!',
+      'Cheers to new memories, new trips, and the same old silly jokes. Happy New Year 2027, buddy!',
+      'May your 2027 be full of good food, good people, and great news. Happy New Year, dear friend!',
+      'I hope this year treats you as kindly as you treat everyone around you. Happy New Year!',
+      'Distance doesn’t matter when the friendship is real. Wishing you a joyful and successful 2027!',
+      'New year, new goals, same crazy friendship. Happy New Year 2027!',
+    ],
+  },
+  {
+    id: 'colleagues', label: 'Colleagues & clients', title: 'Professional New Year wishes for colleagues and clients', wishes: [
+      'Wishing you and your family a happy, healthy, and prosperous New Year 2027. Thank you for your support and collaboration this year.',
+      'It has been a pleasure working with you. May 2027 bring you new opportunities, growth, and success.',
+      'Thank you for being a great team member. Here’s to achieving even more together in 2027. Happy New Year!',
+      'Warm wishes for the New Year. May 2027 be a year of meaningful work, new milestones, and well-deserved rest.',
+      'Season’s greetings and best wishes for a successful 2027. We truly value our partnership.',
+      'Happy New Year to an inspiring leader. Thank you for your guidance this year — looking forward to 2027.',
+      'May the new year bring fresh ideas, smooth projects, and plenty of wins for you and your team.',
+      'Wishing you clarity, confidence, and success in all your plans for 2027. Happy New Year!',
+    ],
+  },
+  {
+    id: 'short', label: 'Short WhatsApp messages', title: 'Short New Year 2027 messages for WhatsApp and status', wishes: [
+      'Happy New Year 2027! 🎉',
+      'New year. New hopes. New beginnings. ✨',
+      'Wishing you 365 days of happiness. Happy 2027!',
+      'Cheers to a fresh start! 🥂',
+      'Smile more, worry less. Happy New Year!',
+      'May 2027 be your best chapter yet. 📖',
+      'Good health, good vibes, good year. 🌟',
+      'Hello 2027 — let’s make it count! 🚀',
+    ],
+  },
+  {
+    id: 'inspirational', label: 'Inspirational quotes', title: 'Inspirational New Year 2027 quotes and wishes', wishes: [
+      'The new year is a blank page. Write something you will be proud to read next December. Happy New Year 2027!',
+      'You don’t need a new year to change your life, but it’s a beautiful place to start. Wishing you courage in 2027.',
+      'Small steps every day lead to big changes by the end of the year. Here’s to your progress in 2027!',
+      'Let go of what weighed you down in 2026, and carry forward everything that made you stronger. Happy New Year!',
+      'May 2027 bring you the patience to grow, the courage to try, and the wisdom to know the difference.',
+      'Dream it, plan it, do it. Wishing you a determined and successful New Year 2027.',
+      'Every sunrise is a new beginning — and this year, you get 365 of them. Make them count.',
+      'Be kinder to yourself this year. Rest is progress too. Happy New Year!',
+    ],
+  },
+];
+const wishCount = wishGroups.reduce((n, g) => n + g.wishes.length, 0);
+
+const pageUrl = 'https://santhosh-financial-dev.vercel.app/new-year-2027';
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: 'Happy New Year 2027 Wishes & Free Greeting Cards with Your Name',
+    url: pageUrl,
+    description: `Free New Year 2027 greeting cards you can personalise with your name, plus ${wishCount} ready-to-copy wishes for family, friends, colleagues and WhatsApp.`,
+    datePublished: '2026-12-31',
+    dateModified: '2026-12-31',
+    inLanguage: 'en',
+    image: 'https://santhosh-financial-dev.vercel.app/og/new-year-2027.jpg',
+    author: { '@type': 'Person', name: 'Vidudala Santhosh Kumar', url: 'https://santhosh-financial-dev.vercel.app/about' },
+  },
+];
 ---
 
 <SiteLayout
-  title="New Year 2027 Wishes"
-  description="Free New Year 2027 greeting cards from Vidudala Santhosh Kumar. Add your name, then copy, share on WhatsApp, or download each card as an image."
+  title="Happy New Year 2027 Wishes & Free Greeting Cards with Your Name"
+  exactTitle
+  description={`Make a free Happy New Year 2027 greeting card with your name in seconds. Download it as an image or share on WhatsApp, plus ${wishCount} wishes for family, friends and colleagues.`}
+  image="/og/new-year-2027.jpg"
+  jsonLd={jsonLd}
   wide
 >
   <header class="text-center mb-12 space-y-5">
     <p class="text-5xl" aria-hidden="true">🎉</p>
     <h1 class="text-4xl md:text-6xl font-black tracking-tight bg-gradient-to-br from-amber-200 via-amber-400 to-orange-500 bg-clip-text text-transparent">
-      Happy New Year 2027
+      Happy New Year 2027 Wishes &amp; Greeting Cards
     </h1>
     <p class="text-lg text-slate-400 max-w-2xl mx-auto leading-relaxed">
-      Thank you for visiting this year. Here are a few greeting cards for you to send to family, friends, and
-      colleagues. Add your name, pick a card, and share it — or download it as an image.
+      Make a free New Year 2027 greeting card with your name in seconds. Type your name, pick a design, and download it
+      as an image or share it on WhatsApp. Scroll down for {wishCount} ready-to-copy New Year messages for family,
+      friends, and colleagues.
     </p>
+    <nav aria-label="On this page" class="flex flex-wrap justify-center gap-2 text-xs font-mono">
+      <a href="#cards" class="rounded-full border border-slate-800 px-3 py-1.5 text-slate-400 hover:text-amber-400">Greeting cards</a>
+      {wishGroups.map((g) => (
+        <a href={`#${g.id}`} class="rounded-full border border-slate-800 px-3 py-1.5 text-slate-400 hover:text-amber-400">{g.label}</a>
+      ))}
+    </nav>
     <p class="font-mono text-sm text-amber-400" id="countdown" aria-live="polite"></p>
   </header>
 
@@ -79,6 +170,7 @@ const cards = [
   </div>
 
   <!-- Cards -->
+  <h2 id="cards" class="sr-only">Free New Year 2027 greeting cards with your name</h2>
   <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
     {cards.map((c) => (
       <article class="flex flex-col gap-3" data-card={c.id}>
@@ -111,6 +203,40 @@ const cards = [
       </article>
     ))}
   </div>
+
+  <!-- Text wishes -->
+  <section class="mt-24 space-y-16">
+    <header class="text-center max-w-2xl mx-auto">
+      <h2 class="text-3xl md:text-4xl font-black text-white tracking-tight">{wishCount} New Year 2027 wishes and messages</h2>
+      <p class="mt-3 text-slate-400">Tap <strong class="text-slate-200">Copy</strong> on any message, then paste it into WhatsApp, Instagram, a text, or an email.</p>
+    </header>
+    {wishGroups.map((g) => (
+      <div id={g.id} class="scroll-mt-28">
+        <h3 class="text-2xl font-bold text-white mb-5">{g.title}</h3>
+        <ul class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {g.wishes.map((w) => (
+            <li class="flex gap-4 items-start justify-between rounded-2xl border border-slate-800 bg-slate-900/60 p-5">
+              <p class="text-slate-300 leading-relaxed">{w}</p>
+              <button type="button" class="ny-copy-text shrink-0 rounded-xl border border-slate-700 px-3 py-1.5 text-xs font-bold hover:border-amber-500 hover:text-amber-400 transition-colors" data-text={w}>Copy</button>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </section>
+
+  <!-- FAQ -->
+  <section class="prose mx-auto mt-24">
+    <h2>Frequently asked questions</h2>
+    <h3>How do I make a New Year card with my name?</h3>
+    <p>Type your name in the box at the top of this page. It appears on every card as a signature. Then tap <strong>Download</strong> to save the card as an image, or <strong>Share</strong> to send it straight to WhatsApp or another app.</p>
+    <h3>Are these New Year 2027 cards free?</h3>
+    <p>Yes. All cards and messages on this page are free to use for personal greetings — no sign-up and no watermark beyond the small web address at the bottom.</p>
+    <h3>What size are the downloaded cards?</h3>
+    <p>Each card downloads as a 1080 × 1350 pixel PNG image, which looks sharp on WhatsApp, WhatsApp Status, Instagram posts, and Facebook.</p>
+    <h3>Is my name saved anywhere?</h3>
+    <p>Your name is only stored in your own browser so it's still there next time. It is never sent to a server. See the <a href="/privacy-policy">privacy policy</a>.</p>
+  </section>
 
   <section class="prose mx-auto mt-20">
     <h2>A note for the new year</h2>
@@ -196,6 +322,14 @@ const cards = [
     document.querySelectorAll('.ny-copy').forEach((btn) => {
       btn.addEventListener('click', async () => {
         try { await navigator.clipboard.writeText(wishText(btn)); showToast('Wish copied — paste it anywhere'); }
+        catch (e) { showToast('Copy not allowed in this browser'); }
+      });
+    });
+
+    document.querySelectorAll('.ny-copy-text').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const text = btn.dataset.text + (senderName() ? `\n— ${senderName()}` : '') + `\n\n${PAGE_URL}`;
+        try { await navigator.clipboard.writeText(text); showToast('Message copied — paste it anywhere'); }
         catch (e) { showToast('Copy not allowed in this browser'); }
       });
     });
